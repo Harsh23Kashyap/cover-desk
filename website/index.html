@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="A source-based Free Join experiment: compare indexed rows, probing and cover selection on 96 saved cases."
+    />
+    <title>Cover Desk — Free Join work review</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#workspace">Skip to review desk</a>
+    <main id="ui-content">
+      <header>
+        <a class="brand" href="#"
+          >Cover Desk
+          <svg viewBox="0 0 30 30" aria-hidden="true">
+            <path d="M3 6h24M3 15h24M3 24h24M11 3v24M20 3v24" /></svg
+        ></a>
+        <nav aria-label="Main">
+          <a href="#method">Study notes</a
+          ><a href="https://github.com/Harsh23Kashyap/cover-desk"
+            >Code &amp; evidence</a
+          ><button id="theme" aria-pressed="false">Dark view</button>
+        </nav>
+      </header>
+      <section class="opening">
+        <div>
+          <p class="eyebrow">A small experiment with Free Join</p>
+          <h1>What did the index<br />saving cost?</h1>
+          <p class="intro">
+            Estimating the cover size indexed fewer rows. It also did more
+            probing. This desk lets you inspect both sides before choosing a
+            policy.
+          </p>
+          <button
+            class="primary"
+            id="open-desk"
+            aria-expanded="false"
+            aria-controls="workspace"
+          >
+            Inspect the tradeoff
+          </button>
+          <p class="quiet">
+            96 authored cases · three policies · exact bag outputs checked
+          </p>
+        </div>
+        <figure class="overview">
+          <figcaption>Same output. Different work.</figcaption>
+          <div id="overview-chart"></div>
+          <p>
+            Estimate saved <strong>15,360 indexed rows</strong>, with
+            <strong>6,656 extra scalar probes</strong> and
+            <strong>3,328 extra key iterations</strong>. These are structural
+            counts, not measured time.
+          </p>
+        </figure>
+      </section>
+      <section class="finding">
+        <strong>32 cases used fewer indexed rows. 64 tied.</strong
+        ><span
+          >The fixed-order control saved just as many. No runtime speedup is
+          established.</span
+        >
+      </section>
+      <section id="workspace" tabindex="-1" hidden>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Saved execution review</p>
+            <h2>Choose the shape. Follow the keys.</h2>
+          </div>
+          <button id="close-desk">Close desk</button>
+        </div>
+        <div class="desk">
+          <aside>
+            <fieldset>
+              <legend>Input pattern</legend>
+              <div id="patterns" class="pattern-list"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Nominal relation size</legend>
+              <div id="sizes" class="segments"></div>
+            </fieldset>
+            <label for="seed">Offset</label
+            ><select id="seed">
+              <option value="0">Offset 0</option>
+              <option value="1">Offset 1</option>
+              <option value="2">Offset 2</option>
+              <option value="3">Offset 3</option>
+            </select>
+            <p class="quiet">
+              Offsets are deterministic variations, not independent workload
+              samples.
+            </p>
+          </aside>
+          <div class="review">
+            <div id="load-status" role="status">Loading saved input…</div>
+            <button id="retry" hidden>Retry saved input</button>
+            <div id="case-view" hidden>
+              <div class="section-head">
+                <h3 id="case-title"></h3>
+                <span id="case-output"></span>
+              </div>
+              <fieldset>
+                <legend>Cover policy</legend>
+                <div class="segments" id="policies"></div>
+              </fieldset>
+              <div class="drawing" id="drawing"></div>
+              <p id="drawing-caption" class="quiet"></p>
+              <div class="playback">
+                <button id="play">Play 8 prefixes</button
+                ><button id="next">Next prefix</button
+                ><button id="reset">Reset</button
+                ><label for="prefix">Prefix x</label
+                ><input
+                  id="prefix"
+                  type="range"
+                  min="0"
+                  max="7"
+                  value="0"
+                /><output id="prefix-value" for="prefix">0</output>
+              </div>
+              <p class="quiet">
+                Derived from saved input. The diagram shows up to 12 keys per
+                lane; it is not an instrumented execution trace.
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <caption>
+                    Recorded work for this case
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th>Policy</th>
+                      <th>Indexed rows</th>
+                      <th>Scalar probes</th>
+                      <th>Key iterations</th>
+                      <th>Output rows</th>
+                    </tr>
+                  </thead>
+                  <tbody id="case-table"></tbody>
+                </table>
+              </div>
+              <details>
+                <summary>Inspect the exact bag output</summary>
+                <p id="output-count"></p>
+                <div class="table-wrap">
+                  <table>
+                    <caption>
+                      First 20 saved rows, ordered by x, z and payload
+                      identities
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th>x</th>
+                        <th>z</th>
+                        <th>s</th>
+                        <th>t</th>
+                        <th>u</th>
+                      </tr>
+                    </thead>
+                    <tbody id="output-table"></tbody>
+                  </table>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+        <section class="cost">
+          <div>
+            <p class="eyebrow">Your assumptions</p>
+            <h2>When would you switch?</h2>
+            <p>
+              Assign a weight to each counted operation. A positive difference
+              means the estimate policy costs more under these assumptions. The
+              weights are illustrative, not measured latency.
+            </p>
+            <label for="scope">Compare</label
+            ><select id="scope">
+              <option value="all">All 96 cases</option>
+              <option value="case">This case only</option>
+            </select>
+          </div>
+          <div>
+            <div class="weight-grid">
+              <label
+                >Indexed row<input
+                  id="index_rows-weight"
+                  type="number"
+                  min="0"
+                  max="1000000"
+                  step="any"
+                  value="1" /></label
+              ><label
+                >Scalar probe<input
+                  id="probes-weight"
+                  type="number"
+                  min="0"
+                  max="1000000"
+                  step="any"
+                  value="1" /></label
+              ><label
+                >Key iteration<input
+                  id="iterated-weight"
+                  type="number"
+                  min="0"
+                  max="1000000"
+                  step="any"
+                  value="1"
+              /></label>
+            </div>
+            <p id="cost-error" role="alert"></p>
+            <p class="cost-number" id="cost-delta"></p>
+            <p id="cost-explanation"></p>
+            <div id="cost-chart"></div>
+            <p class="quiet">
+              Index-row weights already include the work you assign to
+              construction. Do not add the build count again. Output
+              materialization and vectorized root probes are unmeasured here.
+            </p>
+          </div>
+        </section>
+        <section class="notes">
+          <div>
+            <h2>Keep a review note</h2>
+            <label for="note">Your interpretation</label
+            ><textarea
+              id="note"
+              maxlength="6000"
+              rows="3"
+              placeholder="What would you measure before using this policy?"
+            ></textarea>
+            <div class="actions">
+              <button id="save-note">Save note</button
+              ><button id="undo-note">Undo</button
+              ><button id="clear-note">Clear</button
+              ><button id="edit-note">Open note editor</button
+              ><button id="export" class="primary">Export review JSON</button>
+            </div>
+            <p id="note-status" role="status"></p>
+          </div>
+          <p class="quiet">
+            Notes stay in this browser. Export includes the exact selected
+            input, all three saved outputs, counters and your assumptions.
+            Editing a note does not change the experiment.
+          </p>
+        </section>
+      </section>
+      <section id="method">
+        <h2>Where this comes from</h2>
+        <details>
+          <summary>The paper and the question</summary>
+          <p>
+            Free Join unifies traditional and worst-case optimal joins with
+            generalized hash tries, lazy index construction and vectorized
+            execution. Section 4.4 discusses estimating a cover’s size before
+            forcing its lazy trie. The released intersection code instead
+            obtains exact lengths, which forces its candidates. This study
+            compares those choices on one bounded query.
+          </p>
+          <p>
+            <a href="https://arxiv.org/abs/2301.10841v2"
+              >Free Join, preprint v2</a
+            >
+            by Yisu Remy Wang, Max Willsey and Dan Suciu.
+            <a
+              href="https://github.com/SIGMOD23p561/free-join/tree/c020bbc7964ba17594299a1910ad6b65eebdf0e0"
+              >Pinned released implementation</a
+            >, MIT licensed.
+          </p>
+        </details>
+        <details>
+          <summary>What was run and checked</summary>
+          <p>
+            Query: R(x), S(x,z,s), T(x,z,t), U(x,z,u). Six input patterns, four
+            sizes and four offsets produce 96 cases. Three arms use the same
+            lazy trie and bag materializer, changing only intersection cover
+            ranking. Every relation has payload data so duplicate join keys
+            retain their multiplicity.
+          </p>
+          <p>
+            All 288 outputs match an independent Python bag join. A separate
+            simulator reproduces all 1,152 counter values. A fresh process
+            reproduces the first output bytes. The protocol and exact cohort
+            were committed before execution. The inherited compiler warning is
+            retained.
+          </p>
+          <p>
+            <a
+              href="https://github.com/Harsh23Kashyap/cover-desk/blob/main/study/PROTOCOL.md"
+              >Protocol</a
+            >
+            ·
+            <a
+              href="https://github.com/Harsh23Kashyap/cover-desk/blob/main/FINDINGS.md"
+              >Full findings</a
+            >
+            · <a href="data/index.json">Public data index</a>
+          </p>
+        </details>
+        <details>
+          <summary>What this does not establish</summary>
+          <p>
+            This is authored data and one clover query, not a JOB/LSQB
+            reproduction or an integrated optimizer. The suite excludes empty
+            relations, disk access and payload-free dense-set nodes. Scalar
+            probes exclude the vectorized root lookups. No timing, memory,
+            generalization or new worst-case guarantee is claimed. Fewer indexed
+            rows can still mean more runtime. The fixed-order control achieves
+            the same primary saving.
+          </p>
+        </details>
+      </section>
+      <footer>
+        Study and application by Harsh Kashyap.
+        <a href="https://github.com/Harsh23Kashyap/cover-desk"
+          >Source and saved evidence</a
+        >
+      </footer>
+    </main>
+    <dialog id="ui-editor-modal">
+      <form method="dialog">
+        <h2>Review note editor</h2>
+        <p>Edit your note without changing saved evidence.</p>
+        <label for="editor-note">Review note</label
+        ><textarea id="editor-note" rows="7" maxlength="6000"></textarea
+        ><button value="cancel">Cancel</button
+        ><button id="apply-note" value="apply">Apply note</button>
+      </form>
+    </dialog>
+    <div id="ui-toolbar">
+      <button id="text-size" aria-label="Increase text size">A+</button>
+    </div>
+    <noscript
+      >The explorer needs JavaScript. The repository contains the full findings
+      and saved outputs.</noscript
+    >
+  </body>
+</html>
