@@ -455,3 +455,8 @@ try {
     "The study index could not load. Reload the page to retry. " + e.message;
   $("open-desk").disabled = false;
 }
+
+document.querySelector(".skip").onclick = (event) => {
+  event.preventDefault();
+  document.getElementById("open-desk").click();
+};
