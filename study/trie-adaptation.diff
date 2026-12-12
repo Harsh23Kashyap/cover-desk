@@ -1,0 +1,57 @@
+diff --git a/sources/upstream/gj/src/trie.rs b/native/src/trie.rs
+index 185a78b..2170a07 100644
+--- a/sources/upstream/gj/src/trie.rs
++++ b/native/src/trie.rs
+@@ -290,6 +290,9 @@ impl<'a> TrieRef<'a> {
+             inner: cell::OnceCell::new(Thunk::singleton(i)),
+         };
+ 
++        if kind != 0 {
++            crate::audit::BUILDS.set(crate::audit::BUILDS.get() + 1);
++        }
+         let inner = if kind == 0 {
+             TrieInner::Data(thunk)
+         } else if kind == 1 {
+@@ -338,6 +341,12 @@ impl<'a> TrieRef<'a> {
+     }
+ 
+     fn for_each_in_thunk(self, thunk: Thunk, mut f: impl FnMut(u32, Id)) {
++        let count = if thunk.is_empty() {
++            self.schema.id_col().len()
++        } else {
++            thunk.len()
++        };
++        crate::audit::INDEX_ROWS.set(crate::audit::INDEX_ROWS.get() + count as u64);
+         let col = self.schema.id_col();
+         if thunk.is_empty() {
+             for (i, &id) in col.iter().enumerate() {
+@@ -374,6 +383,7 @@ impl<'a> TrieRef<'a> {
+     }
+ 
+     pub fn get(self, id: Id) -> Option<TrieRef<'a>> {
++        crate::audit::PROBES.set(crate::audit::PROBES.get() + 1);
+         match self.force() {
+             TrieInner::Map(map, ts) => map.get(&id).map(|&i| self.mk_ref(&ts[i as usize])),
+             TrieInner::Set(set, trie) => {
+@@ -437,18 +447,21 @@ impl<'a> TrieRef<'a> {
+                 let schema = self.schema.next();
+                 for (&id, &ti) in map {
+                     let trie = &ts[ti as usize];
++                    crate::audit::ITERATED.set(crate::audit::ITERATED.get() + 1);
+                     f(id, Self { schema, trie });
+                 }
+             }
+             TrieInner::Set(set, trie) => {
+                 let schema = self.schema.next();
+                 for &id in set {
++                    crate::audit::ITERATED.set(crate::audit::ITERATED.get() + 1);
+                     f(id, Self { schema, trie });
+                 }
+             }
+             TrieInner::DenseSet(set, trie) => {
+                 let schema = self.schema.next();
+                 for (id, _) in set.iter() {
++                    crate::audit::ITERATED.set(crate::audit::ITERATED.get() + 1);
+                     f(id, Self { schema, trie });
+                 }
+             }

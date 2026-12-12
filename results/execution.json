@@ -1,0 +1,8 @@
+{
+  "protocol_commit": "85720dc74663ab93e9b5ac7fcf94701ddcb2fa9e",
+  "binary_sha256": "8feab929ef9f43bdd5a9b7aa83410ecc3f468c4ed03ee06a16e627b58a644fc1",
+  "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+  "rust": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "profile": "debug",
+  "runtime_endpoint": false
+}

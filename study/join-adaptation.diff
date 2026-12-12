@@ -1,0 +1,17 @@
+diff --git a/sources/upstream/gj/src/join.rs b/native/src/join.rs
+index eb6f1b9..d09d7f0 100644
+--- a/sources/upstream/gj/src/join.rs
++++ b/native/src/join.rs
+@@ -400,7 +400,11 @@ impl JoinContext<'_> {
+             Instruction2::Intersect(js) => {
+                 let j_min = js
+                     .iter()
+-                    .min_by_key(|&j| relations[j.relation].len())
++                    .min_by_key(|&j| match crate::audit::POLICY.get() {
++                        0 => relations[j.relation].len(),
++                        1 => relations[j.relation].guess_len(),
++                        _ => j.relation,
++                    })
+                     .unwrap()
+                     .relation;
+ 

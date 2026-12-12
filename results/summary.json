@@ -1,0 +1,36 @@
+{
+  "exact": {
+    "index_rows": 230400,
+    "builds": 2592,
+    "probes": 25088,
+    "iterated": 16384,
+    "output_rows": 15360
+  },
+  "estimate": {
+    "index_rows": 215040,
+    "builds": 2336,
+    "probes": 31744,
+    "iterated": 19712,
+    "output_rows": 15360
+  },
+  "fixed": {
+    "index_rows": 215040,
+    "builds": 2336,
+    "probes": 58112,
+    "iterated": 46080,
+    "output_rows": 15360
+  },
+  "primary": {
+    "index_rows_delta": -15360,
+    "wins": 32,
+    "ties": 64,
+    "losses": 0
+  },
+  "validation": {
+    "cases": 96,
+    "arms": 3,
+    "outputs_verified": 288,
+    "independent_bag_join": true,
+    "runtime_speedup_established": false
+  }
+}
