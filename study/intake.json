@@ -1,0 +1,14 @@
+{
+  "paper": "Free Join: Unifying Worst-Case Optimal and Traditional Joins",
+  "version": "arXiv:2301.10841v2",
+  "pages": 13,
+  "text_lines_read": [
+    1,
+    936
+  ],
+  "pdf_sha256": "ff7683faf2a11214dd6259d4d38d12a0bee300de4ade3f85424f3fec69ed0f45",
+  "upstream_url": "https://github.com/SIGMOD23p561/free-join",
+  "upstream_head": "c020bbc7964ba17594299a1910ad6b65eebdf0e0",
+  "experiment_started": false,
+  "rendered_figures_reviewed": false
+}

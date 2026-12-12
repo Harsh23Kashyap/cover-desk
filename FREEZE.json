@@ -1,0 +1,22 @@
+{
+  "files": {
+    "native/src/join.rs": "9470c196cdddcb01172f0edc8ff8226dd72a0df08c88fc118ac8059dd6ec7692",
+    "native/src/util.rs": "cad2b751ed8939f60342ac12eb96159f552d6c80db17d9afcad5373bfaeb5045",
+    "native/src/audit.rs": "04d28597027ec50891ed9c67918de1f6373ba182a866aecdcfeaba7783e90492",
+    "native/src/lib.rs": "9cdef550762a65a885601d0c8137c663e89f0845b44c7c253ef9443c932612e7",
+    "native/src/trie.rs": "3ad07005a0e1bde5889acae58c3353b6d5625910f3ed6572f101d336f9616aea",
+    "native/src/sql.rs": "68bd836d3776a8d22fcdbb3de3a3bff5d556acdc13069ea3cc382d8aa3fd0f40",
+    "native/src/main.rs": "3973ba47214cba8db2e90de316b20f6cf17a02bd4952ff0b0cede9eb158f0900",
+    "native/Cargo.toml": "ae7c762e9dc0aff21cb6ef4a29cc26ae53cdfa5ec1209685cc91d3256e989938",
+    "native/Cargo.lock": "dd295f757025f01940e1639ba7378bdf3a47f1be3b8127053706678cfee76b97",
+    "study/PAPER_NOTES.md": "ae644e77e5e6a8ab63243ee48d47eddf78d9e19fc64192ae89dc5d099720b833",
+    "study/cohort.json": "db5bf1239f7b92c1df4b022ad15a5ac234f12d4f047e590e793a61e3548fda7a",
+    "study/intake.json": "946243224779544baaff2fd7b73e80a87b2b6abe4d4590acb674d927fda1aa77",
+    "study/check_results.py": "7c69e21ad90eb6bfe6d673ff518008d8b963b48a0f8bb128c6dd184e6562e192",
+    "study/build_cohort.py": "1d3d0548702d1bb27bf21ef8adbc107edf10357169332c0ae5ad277366f30964",
+    "study/PROTOCOL.md": "8804071c4fde08b066ffa81e604ee41ce4aba336e8ec7ee44b73760a036d5528"
+  },
+  "upstream_head": "c020bbc7964ba17594299a1910ad6b65eebdf0e0",
+  "rust": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "status": "prospective_before_cohort_execution"
+}
