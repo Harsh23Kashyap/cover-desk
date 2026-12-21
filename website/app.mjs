@@ -24,8 +24,12 @@ let index,
   prefix = 0,
   timer = null,
   request = 0,
-  undo = "",
+  undo = null,
   cache = new Map();
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+reducedMotion.addEventListener("change", (event) => {
+  if (event.matches) stop();
+});
 const storage = {
   get(k) {
     try {
@@ -110,6 +114,7 @@ function controls() {
       button(
         names[p],
         () => {
+          stop();
           policy = p;
           render();
         },
@@ -185,6 +190,7 @@ function render() {
   $("case-output").textContent =
     fmt(bundle.records[0].output.length) + " output rows";
   $("prefix").value = prefix;
+  $("prefix").setAttribute("aria-valuetext", `Prefix x = ${prefix}, ${prefix + 1} of 8`);
   $("prefix-value").value = prefix;
   const view = prefixView(bundle.case, prefix, policy),
     host = $("drawing");
@@ -340,7 +346,7 @@ $("play").onclick = () => {
     stop();
     return;
   }
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (reducedMotion.matches) {
     $("load-status").textContent =
       "Reduced motion: use Next prefix for static steps.";
     return;
@@ -379,22 +385,26 @@ function saveNote() {
 $("save-note").onclick = saveNote;
 $("clear-note").onclick = () => {
   undo = $("note").value;
+  $("undo-note").disabled = false;
   $("note").value = "";
   saveNote();
 };
 $("undo-note").onclick = () => {
-  const old = $("note").value;
+  if (undo === null) return;
   $("note").value = undo;
-  undo = old;
+  undo = null;
+  $("undo-note").disabled = true;
   saveNote();
 };
 const dialog = $("ui-editor-modal");
 $("edit-note").onclick = () => {
+  stop();
   $("editor-note").value = $("note").value;
   dialog.showModal();
 };
 $("apply-note").onclick = () => {
   undo = $("note").value;
+  $("undo-note").disabled = false;
   $("note").value = $("editor-note").value;
   saveNote();
 };
@@ -431,10 +441,10 @@ $("text-size").onclick = () => {
     "--font-scale",
     bigger ? "1.2" : "1",
   );
-  $("text-size").textContent = bigger ? "A−" : "A+";
+  $("text-size").textContent = bigger ? "Reset text" : "Larger text";
   $("text-size").setAttribute(
     "aria-label",
-    bigger ? "Restore text size" : "Increase text size",
+    bigger ? "Reset text" : "Larger text",
   );
 };
 $("theme").onclick = () => {

@@ -1,9 +1,11 @@
 @font-face {
   font-family: Bricolage;
+  font-display: optional;
   src: url("fonts/bricolage-grotesque/bricolage-grotesque-normal-200-800-75-100-latin.woff2");
 }
 @font-face {
   font-family: Chivo;
+  font-display: optional;
   src: url("fonts/chivo/chivo-normal-100-900-latin.woff2");
 }
 * {
@@ -110,6 +112,8 @@ button:active {
 }
 header {
   display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
   justify-content: space-between;
   align-items: center;
   padding: 28px 0;
@@ -134,6 +138,7 @@ main {
 }
 nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 24px;
   align-items: center;
 }
@@ -217,7 +222,7 @@ nav {
   gap: 32px;
   margin: 30px 0;
 }
-aside {
+.case-controls {
   padding-right: 26px;
   border-right: 1px solid var(--line);
 }
@@ -394,11 +399,6 @@ footer {
   font-size: calc(14px * var(--font-scale));
   color: var(--muted);
 }
-#ui-toolbar {
-  position: fixed;
-  bottom: 18px;
-  right: 18px;
-}
 dialog {
   max-width: 600px;
   width: 90%;
@@ -513,7 +513,7 @@ dialog textarea {
   .pattern-list {
     grid-template-columns: 1fr 1fr;
   }
-  aside {
+  .case-controls {
     border: 0;
     padding: 0;
   }
@@ -567,7 +567,6 @@ dialog textarea {
   }
   header nav,
   button,
-  #ui-toolbar,
   dialog,
   .skip {
     display: none !important;
