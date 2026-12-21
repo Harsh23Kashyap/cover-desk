@@ -30,10 +30,12 @@ Total: 18 / 24. This is a scoped interface review, not a general usability study
 
 ## Test limits and corrections
 
-The first enlargement harness doubled inherited fonts progressively; its huge overflow reading was a harness defect. The corrected harness snapshots computed sizes before applying a single doubling. Stable checks also wait for finite lane animations to finish; transient opacity contrast readings are not presented as a palette repair. Stable screenshots use software rendering to avoid a capture-compositor duplication artifact.
+The first enlargement harness doubled inherited fonts progressively; its huge overflow reading was a harness defect. The corrected harness snapshots computed sizes before applying a single doubling. The initial animation frames had contrast failures from faded text. The final lane transition keeps text fully opaque and retains the short positional motion; the palette itself is unchanged. Stable checks wait for the finite movement to finish. Stable screenshots use software rendering to avoid a capture-compositor duplication artifact.
 
 No spoken-reader, native OS motion, native browser zoom, exhaustive cross-browser or production-runtime claim. The diagram remains a saved-input membership sample, not an execution trace. The fixed-order control saves the same indexed rows; no speedup was established. Hosted bytes and dated performance reports are recorded separately.
 
 Copy and code review found no filler comments or unnecessary prose to remove in the introduced changes. Existing source attribution and research limitations remain intact.
 
 A separate doubled-font check at all three widths found a genuine 39px phone overflow after the first publication. A follow-up constrains the desk grid and allows pattern buttons to wrap within their tracks. The earlier hosted checks and artifact are retained separately; final three-width enlargement and hosted proof must pass on the follow-up head.
+
+The movement-only lane transition avoids the earlier low-opacity text frames. This is an animation readability repair, not a new color palette or a scientific result.
