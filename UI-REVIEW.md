@@ -35,3 +35,5 @@ The first enlargement harness doubled inherited fonts progressively; its huge ov
 No spoken-reader, native OS motion, native browser zoom, exhaustive cross-browser or production-runtime claim. The diagram remains a saved-input membership sample, not an execution trace. The fixed-order control saves the same indexed rows; no speedup was established. Hosted bytes and dated performance reports are recorded separately.
 
 Copy and code review found no filler comments or unnecessary prose to remove in the introduced changes. Existing source attribution and research limitations remain intact.
+
+A separate doubled-font check at all three widths found a genuine 39px phone overflow after the first publication. A follow-up constrains the desk grid and allows pattern buttons to wrap within their tracks. The earlier hosted checks and artifact are retained separately; final three-width enlargement and hosted proof must pass on the follow-up head.

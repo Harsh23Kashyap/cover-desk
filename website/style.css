@@ -222,6 +222,9 @@ nav {
   gap: 32px;
   margin: 30px 0;
 }
+.desk > * {
+  min-width: 0;
+}
 .case-controls {
   padding-right: 26px;
   border-right: 1px solid var(--line);
@@ -245,6 +248,8 @@ legend {
   gap: 7px;
 }
 .pattern-list button {
+  min-width: 0;
+  overflow-wrap: anywhere;
   text-align: left;
   background: transparent;
 }
@@ -508,10 +513,10 @@ dialog textarea {
     padding: 22px;
   }
   .desk {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .pattern-list {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .case-controls {
     border: 0;
