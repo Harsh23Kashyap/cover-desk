@@ -1,5 +1,7 @@
 # Cover Desk
 
+[Study website](https://harsh23kashyap.github.io/cover-desk/)
+
 A component study and interactive work review for Free Join. The estimate cover policy indexes 6.67% fewer rows on 96 authored cases while doing 26.53% more scalar probes and 20.31% more key iterations. Fixed relation order saves the same indexed rows. No runtime speedup is established.
 
 The saved experiment uses the released Rust implementation pinned to c020bbc7964ba17594299a1910ad6b65eebdf0e0, with a small cover-ranking change and diagnostic counters. MIT attribution is in `native/UPSTREAM_LICENSE`. `study/PROTOCOL.md` was committed before execution; `FIRST_RESULTS.json` protects the first results. All 288 bag outputs and 1,152 counter values are independently checked.
