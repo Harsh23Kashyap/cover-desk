@@ -641,3 +641,21 @@ dialog textarea {
   background: var(--ink);
   color: var(--bg);
 }
+
+@media (max-width: 400px) {
+  .cost > div, .cost-number, .cost label, #scope {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .cost label {
+    overflow: clip;
+    overflow-clip-margin: 4px;
+  }
+  .cost label select {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

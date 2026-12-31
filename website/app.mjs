@@ -138,13 +138,16 @@ function stop() {
   timer = null;
   $("play").textContent = "Play 8 prefixes";
 }
-async function load() {
+async function load(retrying = false) {
+  const retry = $("retry");
+  if (retry.getAttribute("aria-disabled") === "true") return;
+  if (retrying) retry.setAttribute("aria-disabled", "true");
   stop();
   prefix = 0;
   const id = ++request;
   bundle = null;
   $("case-view").hidden = true;
-  $("retry").hidden = true;
+  if (!retrying) retry.hidden = true;
   $("load-status").textContent = "Loading saved input…";
   $("export").disabled = true;
   pressed("patterns", pattern);
@@ -175,12 +178,16 @@ async function load() {
     $("case-view").hidden = false;
     $("export").disabled = false;
     render();
+    if (document.activeElement === retry) $("seed").focus({ preventScroll: true });
+    retry.hidden = true;
   } catch (e) {
     if (id !== request) return;
     $("load-status").textContent =
       "Could not load this saved case. Check the connection and retry. " +
       e.message;
-    $("retry").hidden = false;
+    retry.hidden = false;
+  } finally {
+    if (retrying) retry.removeAttribute("aria-disabled");
   }
 }
 function render() {
@@ -325,7 +332,7 @@ $("seed").onchange = () => {
   seed = Number($("seed").value);
   load();
 };
-$("retry").onclick = load;
+$("retry").onclick = () => load(true);
 $("prefix").oninput = () => {
   stop();
   prefix = Number($("prefix").value);
