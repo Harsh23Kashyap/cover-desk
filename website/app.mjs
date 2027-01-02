@@ -316,17 +316,30 @@ function updateCost() {
     $("export").disabled = true;
   }
 }
-$("open-desk").onclick = () => {
+function open() {
   $("workspace").hidden = false;
   $("open-desk").setAttribute("aria-expanded", "true");
+  if (location.hash !== "#workspace") {
+    history.replaceState(history.state, "", "#workspace");
+  }
   $("workspace").scrollIntoView();
   $("workspace").focus();
-};
+}
+$("open-desk").onclick = open;
+function followWorkspaceLink() {
+  if (location.hash === "#workspace" && $("workspace").hidden) open();
+}
+window.addEventListener("hashchange", followWorkspaceLink);
+followWorkspaceLink();
 $("close-desk").onclick = () => {
   stop();
   $("workspace").hidden = true;
   $("open-desk").setAttribute("aria-expanded", "false");
-  $("open-desk").focus();
+  if (location.hash === "#workspace") {
+    history.replaceState(history.state, "", location.pathname + location.search);
+  }
+  const returnTarget = $("open-desk").disabled ? document.querySelector(".skip") : $("open-desk");
+  returnTarget.focus();
 };
 $("seed").onchange = () => {
   seed = Number($("seed").value);
@@ -475,5 +488,5 @@ try {
 
 document.querySelector(".skip").onclick = (event) => {
   event.preventDefault();
-  document.getElementById("open-desk").click();
+  open();
 };

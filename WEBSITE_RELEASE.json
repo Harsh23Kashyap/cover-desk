@@ -1,5 +1,5 @@
 {
-  "app.mjs": "d0ef9a72676b28eb868994a9935cc3f63a8fd5a39b69f727af9b2fce71844872",
+  "app.mjs": "4c16169008be321183f0e9de384312fb587943d004cb5037eba23da8f27622d2",
   "data/aligned-128-0.json": "a1397685d26ecc0d50742d527a08051b2b40303ef20dad7c0787445cf1da207f",
   "data/aligned-128-1.json": "0e77214247dcc3c878f0a2fd3592af34c71d434d8b8fad93ae7e85fdd37e583e",
   "data/aligned-128-2.json": "6753364783e32687c787bdfde7b4640ba44fa24023f854a653cff1748fcfe949",
@@ -108,6 +108,6 @@
   "fonts/chivo/chivo-italic-100-900-latin.woff2": "aa6327d94b61594d916c48c488d48b30b6aef3ebeb73aa4bd579825ad8c5e84f",
   "fonts/chivo/chivo-normal-100-900-latin.woff2": "4b1f32027ce991997893f63a6b3bfd6ed887f1628b7baa2d3390d86bc67f6e28",
   "fonts/chivo/font-face.css": "9daaa6dc8e64ae98c445c42ce42af490783b549b15c73783b74c4c954a9e0013",
-  "index.html": "36bf563449ac3edc3526c7c286ae1fcee5a15cf60a066ecbf84af324b4715b1b",
+  "index.html": "281887b240f70ce17ea2ac37b88f9902ea9102bcf7ebd788dcae3638aa89ae66",
   "style.css": "95e135d5d5c5de9899152dbba7df9d826406f8178813ca99e1e4470d252edc9a"
 }
